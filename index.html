@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rani Ma'am Vocab Mock - A to C</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:14px}
+.box{max-width:760px;margin:0 auto;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-weight:700;color:#38bdf8}
+.q{font-size:1.1rem;font-weight:800;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;border-radius:10px;border:1.5px solid #475569;background:#0b1220;color:#f8fafc;font-size:1rem;font-weight:700;cursor:pointer}
+.opt.ok{background:rgba(22,163,74,.25);border-color:#22c55e;color:#86efac}
+.opt.bad{background:rgba(220,38,38,.25);border-color:#ef4444;color:#fca5a5}
+.exp{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#0b1220;border-left:4px solid #38bdf8;font-size:.94rem}
+.exp.show{display:block}
+.btns{display:flex;gap:10px;margin-top:14px}
+button.nav{padding:11px 16px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+.prev{background:#334155;color:#fff}
+.next{flex:1;background:#38bdf8;color:#062033}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <span id="meta">Q 1</span>
+    <span id="sc">Score: 0 | Wrong: 0</span>
+  </div>
+  <div id="qtext" class="q"></div>
+  <div id="opts"></div>
+  <div id="exp" class="exp"></div>
+  <div class="btns">
+    <button class="nav prev" onclick="prevQ()">Prev</button>
+    <button class="nav next" onclick="nextQ()">Next</button>
+  </div>
+</div>
+<script>
+const ITEMS=[
+{no:"1",w:"ABROGATE",h:"रद्द करना",s:["Cancel","Repeal","Revoke","Rescind","Repudiate","Annul","Nullify","Invalidate","Negate","Exterminate","Quash"]},
+{no:"2",w:"ADULATION",h:"अत्यधिक चापलूसी",s:["Flattery","Coax","Cajolery","Boot licking","Wheedle","Obsequiousness","Sycophancy","Lip Service"]},
+{no:"3",w:"AMICABLE",h:"मित्रवत",s:["Friendly","Gregarious","Amiable","Affable","Courteous","Genial","Polite","Harmonious","Cordial"]},
+{no:"4",w:"ABLUTION",h:"धार्मिक स्नान",s:["Religious washing","Cleansing","Purification","Purgation","Baptism"]},
+{no:"5",w:"ASSERTIVE",h:"दृढ़ / अधिकार जताने वाला",s:["Domineering","Authoritative"]},
+{no:"6",w:"ALERT",h:"सतर्क",s:["Watchful","Cautious","Careful","Meticulous"]},
+{no:"7",w:"ACCEDE",h:"सहमति देना",s:["Consent","Agree"]},
+{no:"8",w:"ACUMEN",h:"तीक्ष्ण बुद्धि",s:["Expert","Adroit","Dextrous","Aficionado","Maestro","Doyen","Perspicuity"]},
+{no:"9",w:"ACCUSED",h:"अभियुक्त",s:["Indicted","Impeached"]},
+{no:"10",w:"AVARICE",h:"लालच",s:["Greed","Cupidity","Voracity","Covetousness","Rapacious","Avid","Grasping"]},
+{no:"11",w:"AUGUST",h:"भव्य / राजसी",s:["Majestic","Regal","Grand","Kingly","Courtly","Dignified"]},
+{no:"12",w:"APPOSITE",h:"उपयुक्त",s:["Appropriate","Apt","Related","Relevant","Pertinent","Germane"]},
+{no:"13",w:"ACCOUTREMENTS",h:"उपकरण / साज-सामान",s:["Equipment","Tools","Paraphernalia","Apparatus"]},
+{no:"14",w:"ANTIPATHY",h:"घृणा / तीव्र नापसंदगी",s:["Dislike","Disdain","Detestation","Abomination","Abhorrence","Loathsome","Aversion","Anathema","Hatred","Repugnance"]},
+{no:"15",w:"ABYSMAL",h:"अथाह / अत्यंत खराब",s:["Bottomless","Depthless","Immeasurable","Unfathomable"]},
+{no:"16",w:"ARTFUL",h:"चालाक / धूर्त",s:["Cunning","Sly","Canny","Crafty","Wily","Scheming","Foxine","Vulpine","Clever","Shrewd","Insidious"]},
+{no:"17",w:"ANCESTORS",h:"पूर्वज",s:["Forefathers"]},
+{no:"18",w:"APPRAISE",h:"मूल्यांकन करना",s:["Judge"]},
+{no:"19",w:"ACCRUE",h:"इकट्ठा होना",s:["Gather","Accumulate","Assimilate","Store","Hoard","Pileup","Amass","Stock"]},
+{no:"20",w:"AUDACIOUS",h:"साहसी",s:["Bold","Temerity","Heroic","Candid"]},
+{no:"21",w:"AFFLUENCE",h:"समृद्धि",s:["Richness","Prosperity"]},
+{no:"22",w:"ABSTAIN",h:"दूर रहना",s:["Refrain from"]},
+{no:"23",w:"AVERSION",h:"नापसंदगी",s:["Dislike"]},
+{no:"24",w:"AUTOCRATIC",h:"तानाशाही",s:["Dictatorial"]},
+{no:"25",w:"ATROCITY",h:"क्रूरता / अत्याचार",s:["Violence","Brutality"]},
+{no:"26",w:"APPEAR",h:"प्रतीत होना",s:["Seem"]},
+{no:"27",w:"ABUSE",h:"अपमान / दुर्व्यवहार",s:["Scorn","Insult","Despise","Debase","Affront"]},
+{no:"28",w:"ADORN",h:"सजाना",s:["Beautify","Decorate","Garnish","Embellish","Ornate"]},
+{no:"29",w:"ABUNDANT",h:"प्रचुर / भरपूर",s:["Plentiful","Dime-a-Dozen","Copious","Plethora","Lush"]},
+{no:"30",w:"ANTICIPATE",h:"अपेक्षा करना",s:["Hope"]},
+{no:"31",w:"ADVERSE",h:"प्रतिकूल",s:["Unfavourable"]},
+{no:"32",w:"APEX",h:"शिखर",s:["Top","Pinnacle","Acme","Supreme","Summit","Zenith","Culmination","Apotheosis","Paramount","Apogee"]},
+{no:"33",w:"APPRISE",h:"सूचित करना",s:["Inform"]},
+{no:"34",w:"ABSURD",h:"बेतुका",s:["Ridiculous"]},
+{no:"35",w:"ADVERSITY",h:"विपत्ति",s:["Misfortune","Mishap","Tragedy","Calamity","Sufferings","Hardships","Affliction"]},
+{no:"36",w:"ANTAGONIST",h:"विरोधी",s:["Opponent","Rival","Contender"]},
+{no:"37",w:"ABSOLVE",h:"दोषमुक्त करना",s:["Exonerate","Acquit","Exculpate"]},
+{no:"38",w:"ASCRIPTION",h:"श्रेय ठहराना",s:["Attribution"]},
+{no:"39",w:"ADVOCATE",h:"समर्थन करना",s:["Support","Encourage"]},
+{no:"40",w:"AFFECTION",h:"स्नेह / लगाव",s:["Penchant","Liking","Admiration","Propensity","Fondness","Affinity"]},
+{no:"41",w:"AFFECTATION",h:"दिखावा",s:["Show off","Sham","Flaunt","Ostentation","Hypocrisy"]},
+{no:"42",w:"ASSUAGE",h:"शांत करना",s:["Pacify","Placate","Alleviate","Mitigate","Appease","Mollify","Propitiate","Tranquilize"]},
+{no:"43",w:"ADAMANT",h:"अटल / ज़िद्दी",s:["Obdurate","Stubborn","Obstinate","Pig-headed","Mulish","Perverse","Intransigent","Refractory"]},
+{no:"44",w:"ARABLE",h:"उपजाऊ",s:["Fertile"]},
+{no:"45",w:"ACERBIC",h:"कटु / तीखा",s:["Bitter","Acrid","Acrimonious","Vitriol","Acidic"]},
+{no:"46",w:"AFFABLE",h:"मिलनसार",s:["Friendly","Genial"]},
+{no:"47",w:"BENEVOLENT",h:"दयालु",s:["Kind"]},
+{no:"48",w:"BLISTER",h:"छाला / घाव",s:["Wound"]},
+{no:"49",w:"BATTERED",h:"क्षतिग्रस्त",s:["Destroyed","Damaged"]},
+{no:"50",w:"BALEFUL",h:"हानिकारक",s:["Harmful","Detrimental","Parlous","Perilous","Menacing","Jeopardy","Deleterious","Hazardous","Lethal","Noxious","Noisome"]},
+{no:"51",w:"BONDAGE",h:"दासता / बंधन",s:["Captivity","Hostage","Confinement","Imprisonment","Serfdom","Internment","Incarceration","Slavery"]},
+{no:"52",w:"BLAZE",h:"आग / लपट",s:["Fire"]},
+{no:"53",w:"BOAST",h:"डींग मारना",s:["Brag","Egotist","Swagger","Exaggerate","Overstate"]},
+{no:"54",w:"BENEDICTION",h:"आशीर्वाद",s:["Blessing","Benison"]},
+{no:"55",w:"BARREN",h:"बंजर / निष्फल",s:["Nugatory","Infertile","Unproductive","Sterile","Futile","Arid"]},
+{no:"56",w:"BENEFACTOR",h:"उपकारी",s:["Helper"]},
+{no:"57",w:"BLISS",h:"परम आनंद",s:["Happiness","Ecstasy","Euphoria","Mirth","Delight"]},
+{no:"58",w:"BUCOLIC",h:"ग्रामीण / देहाती",s:["Rural","Uncivilised","Bumpkin","Oaf","Yokel","Countryside","Uncultured"]},
+{no:"59",w:"BEHAVIOUR",h:"आचरण",s:["Conduct","Decorum"]},
+{no:"60",w:"BARBARIC",h:"बर्बर / असभ्य",s:["Savage","Uncivilised","Rustic","Uncouth"]},
+{no:"61",w:"BRUTALIZE",h:"क्रूर बनाना",s:["Coarsen","Dehumanize"]},
+{no:"62",w:"BOARD",h:"भोजन / तख्ता / फर्नीचर",s:["Food","Wooden Plank","Furniture"]},
+{no:"63",w:"BANE",h:"अभिशाप",s:["Curse","Threat","Intimidate","Extort"]},
+{no:"64",w:"BECKONED",h:"इशारे से बुलाया",s:["Called"]},
+{no:"65",w:"BIFURCATED",h:"दो भागों में विभाजित",s:["Divided into two"]},
+{no:"66",w:"BOISTEROUS",h:"कोलाहलपूर्ण",s:["Noisy","Clamorous","Vociferous","Unruly","Obstreperous"]},
+{no:"67",w:"BRISK",h:"तेज़ / फुर्तीला",s:["Quick"]},
+{no:"68",w:"BLUNDER",h:"बड़ी भूल",s:["Mistake"]},
+{no:"69",w:"BAFFLE",h:"चकरा देना",s:["Puzzle","Nonplussed","Bewilder"]},
+{no:"70",w:"BELLIGERENT",h:"झगड़ालू",s:["Bellicose","Pugnacious","Quarrelsome","Choleric","Grouchy","Contentious","Fractious","Peevish"]},
+{no:"71",w:"BASHFUL",h:"शर्मीला",s:["Shy","Coy","Diffident","Demure","Meek"]},
+{no:"72",w:"BRITTLE",h:"भंगुर / नाज़ुक",s:["Fragile","Delicate","Frail","Weak"]},
+{no:"73",w:"BRUTAL",h:"क्रूर",s:["Savage"]},
+{no:"74",w:"BADGER",h:"तंग करना",s:["Annoy","Irritate","Vex","Heckle","Tease","Banter","Persecute","Gadfly"]},
+{no:"75",w:"BURGEON",h:"तेज़ी से बढ़ना",s:["Grow","Mushroom","Flourish","Proliferate"]},
+{no:"76",w:"BUOYANT",h:"प्रफुल्लित",s:["Cheerful"]},
+{no:"77",w:"BIZARRE",h:"अजीबोगरीब",s:["Outlandish","Absurd","Weird","Atypical","Abnormal","Eccentric","Ludicrous","Grotesque","Ridiculous","Uncommon","Preposterous"]},
+{no:"78",w:"BESEECH",h:"विनती करना",s:["Plead","Request","Entreat","Supplicate","Implore"]},
+{no:"79",w:"BANAL",h:"साधारण / नीरस",s:["Common","Dull","Boring","Platitude","Cliché","Hoary","Quotidian","Prosaic","Mundane","Trite","Humdrum","Monotonous","Ennui"]},
+{no:"80",w:"BLITHE",h:"हँसमुख / आनंदित",s:["Sprightly","Cheerful","Exuberant","Jaunty"]},
+{no:"81",w:"BLANDISHMENT",h:"चापलूसी",s:["Obsequiousness"]},
+{no:"82",w:"BANTER",h:"हँसी-मज़ाक",s:["Tease"]},
+{no:"83",w:"BENISON",h:"आशीर्वाद",s:["Blessing"]},
+{no:"84",w:"BIGOTED",h:"कट्टर",s:["Intolerant"]},
+{no:"85",w:"BRASH",h:"ढीठ / उद्दंड",s:["Rude","Impudent","Saucy","Insolent","Cheeky"]},
+{no:"86",w:"BABBLE",h:"बड़बड़ाना",s:["Chatter"]},
+{no:"87",w:"BAWDY",h:"अश्लील",s:["Corrupt","Licentious","Illegal","Ribald","Salacious","Nefarious","Libidinous","Profane"]},
+{no:"88",w:"BREVITY",h:"संक्षिप्तता",s:["Brief","Short","Concision","Succinct","Pithy"]},
+{no:"89",w:"BRAZEN",h:"बेशर्म / ढीठ",s:["Rude","Impudent"]},
+{no:"90",w:"BUMPTIOUS",h:"घमंडी",s:["Arrogant","Haughty","Imperious","Supercilious","Fustian","Hauteur"]},
+{no:"91",w:"BEWAIL",h:"विलाप करना",s:["Regret","Mourn","Lament"]},
+{no:"92",w:"BEGUILE",h:"धोखा देना",s:["Deceive","Hoodwink","Swindle","Bamboozle"]},
+{no:"93",w:"BELITTLE",h:"नीचा दिखाना",s:["Debase","Disparage"]},
+{no:"94",w:"BROWBEAT",h:"धमकाना",s:["To bully","Tease"]},
+{no:"95",w:"COVENANT",h:"अनुबंध / समझौता",s:["Contract","Bond","Agreement"]},
+{no:"96",w:"COLOSSAL",h:"विशालकाय",s:["Huge","Enormous","Mammoth","Massive","Behemoth","Giant","Gigantic","Titanic","Elephantine","Gargantuan"]},
+{no:"97",w:"CENSURE",h:"कड़ी आलोचना",s:["Criticize","Denigrate","Lambast","Pillory","Ridicule","Denounce","Humiliate"]},
+{no:"98",w:"CONTEMPLATION",h:"गहन चिंतन",s:["Meditation","Thoughtful"]},
+{no:"99",w:"COHERENT",h:"सुसंगत / स्पष्ट",s:["Comprehensible","Orderly"]},
+{no:"100",w:"COMMOTION",h:"हंगामा / अफरा-तफरी",s:["Disturbance","Chaos","Turmoil","Turbulence","Upheaval","Pandemonium","Agitation","Uproar","Hullabaloo"]},
+{no:"101",w:"CONSIDERATE",h:"विचारशील",s:["Thoughtful","Careful","Heedful","Mindful","Attentive"]},
+{no:"102",w:"CHANGE",h:"बदलाव",s:["Alter","Transform","Metamorphosize"]},
+{no:"103",w:"COARSE",h:"खुरदरा / मोटा",s:["Rough","Uneven"]},
+{no:"104",w:"CANDID",h:"स्पष्टवादी",s:["Bold","Frank","Honest"]},
+{no:"105",w:"CAJOLE",h:"फुसलाना",s:["Flatter","Persuade","Coax","Wheedle"]},
+{no:"106",w:"CEREBRAL",h:"बौद्धिक",s:["Scholarly","Eggheaded","Inkhorn"]},
+{no:"107",w:"CRUDE",h:"अपरिष्कृत",s:["Unrefined"]},
+{no:"108",w:"COLLUSION",h:"गुप्त मिलीभगत",s:["Secret Agreement","Conspiracy","Intrigue"]},
+{no:"109",w:"CRASS",h:"असभ्य / रूखा",s:["Unrefined","Uncivilised","Foolish","Vacuous"]},
+{no:"110",w:"CURSORY",h:"सरसरी",s:["Quick and careless","Perfunctory"]},
+{no:"111",w:"CLANDESTINE",h:"गुप्त",s:["Secret","Covert","Furtive","Sly","Hidden","Latent","Hideous","Surreptitious","Conceal","Mysterious","Disguise"]},
+{no:"112",w:"CULMINATION",h:"चरम बिंदु",s:["Climax","Apex","Peak","Acme","Apogee"]},
+{no:"113",w:"CONDEMN",h:"निंदा करना",s:["Censure"]},
+{no:"114",w:"CREDIBLE",h:"विश्वसनीय",s:["Believable"]},
+{no:"115",w:"CONSENSUS",h:"आम सहमति",s:["General Agreement"]},
+{no:"116",w:"CAPTION",h:"शीर्षक",s:["Title"]},
+{no:"117",w:"CAMOUFLAGE",h:"छलावरण",s:["Conceal","Hide","Disguise"]},
+{no:"118",w:"CORROBORATE",h:"पुष्टि करना",s:["Justify","Validate","Prove","Substantiate"]},
+{no:"119",w:"CATHARSIS",h:"भावनात्मक शुद्धिकरण",s:["Purgation","Evacuation"]},
+{no:"120",w:"CONCEALED",h:"छिपा हुआ",s:["Hidden"]},
+{no:"121",w:"COAX",h:"पुचकार कर मनाना",s:["Flatter"]},
+{no:"122",w:"CHIVALROUS",h:"शूरवीर / शिष्ट व साहसी",s:["Gallant","Heroic"]},
+{no:"123",w:"COMMAND",h:"आदेश देना",s:["Instruct"]},
+{no:"124",w:"CAPRICIOUS",h:"मनमौजी",s:["Whimsical"]},
+{no:"125",w:"CONSERVATION",h:"संरक्षण",s:["Preservation"]},
+{no:"126",w:"CODDLE",h:"अति लाड़-प्यार से बचाना",s:["Protect"]},
+{no:"127",w:"CANTANKEROUS",h:"चिड़चिड़ा / झगड़ालू",s:["Quarrelsome","Belligerent"]},
+{no:"128",w:"CONJURER",h:"जादूगर",s:["Magician"]},
+{no:"129",w:"CONFIDENTIAL",h:"गोपनीय",s:["Unofficial"]},
+{no:"130",w:"CONTIGUOUS",h:"सटा हुआ",s:["Very near","In proximity","Adjoining","Adjacent"]},
+{no:"131",w:"CRAFTY",h:"चतुर / धूर्त",s:["Very Clever","Cunning","Canny","Wily"]},
+{no:"132",w:"CHARISMA",h:"आकर्षण",s:["Charm","Talent"]},
+{no:"133",w:"CONSTERNATION",h:"घबराहट / चिंता",s:["Nervousness","Dismay","Worry","Overstrung"]},
+{no:"134",w:"CONCOCTED",h:"गढ़ी हुई कहानी",s:["Doubtful","Dubious","Cock & Bull Story"]},
+{no:"135",w:"CRABBY",h:"चिड़चिड़ा",s:["Quarrelsome"]},
+{no:"136",w:"CONNOISSEUR",h:"पारखी",s:["Discerning Judge"]},
+{no:"137",w:"CONCISE",h:"संक्षिप्त",s:["Abridge"]},
+{no:"139",w:"CAVORT",h:"उछल-कूद करना",s:["Jump/Dance"]},
+{no:"140",w:"CHIMERICAL",h:"काल्पनिक",s:["Imaginary"]},
+{no:"141",w:"CONGREGATION",h:"धार्मिक सभा",s:["Religious assembly"]},
+{no:"142",w:"CALLOUS",h:"कठोर / निर्दयी",s:["Merciless","Ruthless"]},
+{no:"143",w:"CONGENIAL",h:"मिलनसार / जीवंत",s:["Cheerful","Lively","Cordial"]},
+{no:"144",w:"CAROUSE",h:"मौज-मस्ती करना",s:["Fun","Frolic"]}
+];
+const allSyns=ITEMS.flatMap(x=>x.s);
+const allWords=ITEMS.map(x=>x.w);
+const rand=(arr,ans,n=3)=>{const f=arr.filter(v=>v!==ans);for(let i=f.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f[i],f[j]]=[f[j],f[i]];}return f.slice(0,n);};
+const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const QS=[];
+ITEMS.forEach(it=>{
+  const a1=it.s[0];
+  QS.push({id:"f"+it.no,t:`#${it.no} Synonym of "${it.w}"`,ans:a1,opts:shuf([a1,...rand(allSyns,a1,3)]),it});
+  if(it.s.length>1){
+    it.s.forEach((syn,k)=>{
+      QS.push({id:"r"+it.no+"_"+k,t:`#${it.no} Reversed: Which word matches synonym "${syn}"?`,ans:it.w,opts:shuf([it.w,...rand(allWords,it.w,3)]),it});
+    });
+  }
+});
+let idx=0,score=0,wrong=new Set(),ansMap={};
+function render(){
+  const q=QS[idx],picked=ansMap[q.id],done=picked!==undefined;
+  document.getElementById("meta").textContent=`Q ${idx+1}/${QS.length}`;
+  document.getElementById("sc").textContent=`Score: ${score} | Wrong: ${wrong.size}`;
+  document.getElementById("qtext").textContent=q.t;
+  const oDiv=document.getElementById("opts");oDiv.innerHTML="";
+  q.opts.forEach(op=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=op;b.disabled=done;
+    if(done){if(op===q.ans)b.classList.add("ok");else if(op===picked)b.classList.add("bad");}
+    b.onclick=()=>{
+      ansMap[q.id]=op;
+      if(op===q.ans){score++;wrong.delete(q.id);}else{wrong.add(q.id);}
+      render();
+    };
+    oDiv.appendChild(b);
+  });
+  const eDiv=document.getElementById("exp");
+  if(done){
+    const ok=picked===q.ans;
+    eDiv.className="exp show";
+    eDiv.innerHTML=`<div style="font-weight:800;color:${ok?"#4ade80":"#f87171"}">${ok?"Sahi (Green)":"Galat (Red)"} — Correct: ${q.ans}</div>
+    <div style="margin-top:6px"><b>Hindi:</b> ${q.it.w} = ${q.it.h}</div>
+    <div style="margin-top:4px"><b>English:</b> ${q.it.w} (${q.it.h}) matches "${q.ans}". Synonyms: ${q.it.s.join(", ")}</div>`;
+  }else{eDiv.className="exp";eDiv.innerHTML="";}
+}
+function nextQ(){if(idx<QS.length-1){idx++;render();}}
+function prevQ(){if(idx>0){idx--;render();}}
+render();
+</script>
+</body>
+</html>
